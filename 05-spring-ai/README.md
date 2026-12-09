@@ -1,52 +1,50 @@
-# DIO Spring Boot - Final Project 05: Spring AI (budgeting)
+# DIO Spring Boot - Projeto Final 05: Spring AI (budgeting)
 
+## Introdução
 
-## Introduction
+Este módulo final aplica Spring AI em uma API de orçamento, preservando a mesma arquitetura em camadas usada em toda a trilha.
 
+O objetivo é integrar recursos de IA sem contornar as fronteiras de domínio e de casos de uso.
 
-This final module applies Spring AI in a budgeting API while preserving the same layered architecture used across the track.
+## Contexto do código
 
-The goal is to integrate AI capabilities without bypassing domain and use case boundaries.
+O projeto processa comandos de voz para criar e consultar transações financeiras.
 
-## Code Context
+Fluxo principal:
 
-The project processes voice commands to create and query financial transactions.
+1. O cliente envia um arquivo de áudio.
+2. O áudio é transcrito para texto.
+3. O modelo seleciona uma ferramenta/caso de uso da aplicação.
+4. O caso de uso persiste ou consulta os dados das transações.
+5. A resposta final é convertida em áudio.
 
-Primary flow:
-
-1. Client uploads an audio file.
-2. Audio is transcribed into text.
-3. The model selects an application tool/use case.
-4. The use case persists or queries transaction data.
-5. The final response is converted to audio.
-
-## Project Structure
+## Estrutura do projeto
 
 - `src/main/java/dio/budgeting/domain`
-  - Domain model and repository contract.
+  - Modelo de domínio e contrato de repositório.
 - `src/main/java/dio/budgeting/application`
-  - Use cases used by both REST and AI tool calling.
+  - Casos de uso utilizados tanto pelo REST quanto pela chamada de ferramentas de IA.
 - `src/main/java/dio/budgeting/infrastructure`
-  - HTTP adapters, JPA adapters, and integration glue.
+  - Adaptadores HTTP, adaptadores JPA e integração.
 
-## Module-Specific Topics
+## Tópicos específicos do módulo
 
-### Speech-to-text
+### Conversão de fala em texto
 
-- Uses `TranscriptionModel` for audio transcription.
-- Model settings are configured in `application.properties`.
+- Usa `TranscriptionModel` para transcrição de áudio.
+- As configurações do modelo estão em `application.properties`.
 
-### Tool calling
+### Chamada de ferramentas
 
-- `ChatClient` registers use-case tools.
-- `@Tool` methods expose business capabilities to the model.
+- O `ChatClient` registra as ferramentas dos casos de uso.
+- Os métodos `@Tool` expõem capacidades de negócio ao modelo.
 
-### Text-to-speech
+### Conversão de texto em fala
 
-- `TextToSpeechModel` produces MP3 output from final text.
-- AI endpoint returns generated audio.
+- O `TextToSpeechModel` produz saída em MP3 a partir do texto final.
+- O endpoint de IA retorna o áudio gerado.
 
-## Spring AI Documentation
+## Documentação do Spring AI
 
 - Spring AI Reference: https://docs.spring.io/spring-ai/reference/index.html
 - ChatModel API: https://docs.spring.io/spring-ai/reference/api/chatmodel.html
@@ -55,9 +53,9 @@ Primary flow:
 - Audio Transcriptions API: https://docs.spring.io/spring-ai/reference/api/audio/transcriptions.html
 - Audio Speech API: https://docs.spring.io/spring-ai/reference/api/audio/speech.html
 
-## Shared Architecture References
+## Referências de arquitetura compartilhada
 
-Common architecture concepts are documented in the root README:
+Os conceitos comuns de arquitetura estão documentados no README raiz:
 
 - [DDD layers](../README.md#ddd-layered-architecture)
 - [Class vs record](../README.md#java-class-vs-java-record-in-domain-modeling)
@@ -66,35 +64,28 @@ Common architecture concepts are documented in the root README:
 - [Use cases and Clean Architecture](../README.md#use-cases-and-clean-architecture)
 - [Docker Compose support](../README.md#docker-compose-support-in-development)
 
-## How to Run
-
-Set your OpenAI API key:
-
-```bash
-export OPENAI_API_KEY="your_api_key_here"
-```
-
-Run the application and tests:
+## Como executar
 
 ```bash
 ./gradlew bootRun
 ./gradlew test
 ```
 
-## Notes
+## Observações
 
-- Educational final project focused on AI plus architectural discipline.
-- External provider integration tests may require active credentials.
+- O módulo precisa de uma chave da API da OpenAI para executar os recursos de IA.
+- A chave da API é fornecida por meio de variáveis de ambiente.
+- O `compose.yml` define o serviço MySQL usado pelo módulo.
 
 ---
 
 ## Entrega do desafio — evolução (fork)
 
-> Esta seção documenta a entrega do Desafio de Projeto "Desenvolvendo sua API Inteligente com Reconhecimento de Fala e Spring Boot", do bootcamp Itaú - Java com Inteligência Artificial (DIO).
+> Este README evoluiu a partir do fork do projeto original (ver a referência do fork no repositório).
 
 ### O que o projeto faz
 
-Uma API de orçamento que recebe comandos de voz: o áudio é transcrito para texto, o `ChatClient` do Spring AI interpreta a intenção do comando e executa funções reais por Tool Calling — registrar uma transação, listar transações por categoria e, nesta evolução, calcular o total gasto em uma categoria — persistindo os dados e devolvendo a resposta final em áudio (Text-to-Speech).
+Uma API de orçamento que recebe comandos de voz: o áudio é transcrito para texto, o `ChatClient` do Spring AI decide qual ferramenta usar e a resposta volta em áudio (MP3).
 
 ### Como executar
 
@@ -110,43 +101,47 @@ A API sobe em `http://localhost:8080`.
 
 ### Melhoria implementada
 
-- **Nova ferramenta `calculate-total-by-category`**: o caso de uso `CalculateTotalByCategoryUseCase` soma os valores de todas as transações de uma categoria (valores em centavos) e foi registrado como ferramenta do `ChatClient`, para que o assistente responda perguntas como "quanto gastei com mercado?".
-- **Novo endpoint `GET /transactions/{category}/total`**: retorna o total gasto na categoria, sem passar pela IA.
-- **Prompt do sistema**: orientação para o assistente usar a ferramenta de total sempre que perguntarem o total gasto em uma categoria.
+- **Nova ferramenta `calculate-total-by-category`**: o caso de uso `CalculateTotalByCategoryUseCase` soma os valores das transações de uma categoria e devolve o total em centavos.
+- **Novo endpoint `GET /transactions/{category}/total`**: retorna o total gasto na categoria, sem passar pelo fluxo de voz.
+- **Prompt do sistema**: orientação para o assistente usar a ferramenta de total sempre que perguntarem pelo total gasto em uma categoria.
 - **Documentação**: esta seção do README, com os endpoints, exemplos de requisições e o fluxo de testes.
 
 ### Tecnologias
 
-Java 25, Spring Boot 4.0.5, Spring AI 2.0.0-M4 (`ChatModel`, `TranscriptionModel` e `TextToSpeechModel` da OpenAI: chat `gpt-4o-mini`, transcrição `whisper-1` em português, voz `gpt-4o-mini-tts` com voz `nova`), Spring Web, Spring Data JPA, MySQL (via Docker Compose) e Gradle.
+Java 25, Spring Boot 4.0.5, Spring AI 2.0.0-M4 (`ChatModel`, `TranscriptionModel` e `TextToSpeechModel`), Spring Web, Spring Data JPA, MySQL (via Docker Compose) e Gradle.
 
 ### Endpoints
 
 | Método | Endpoint | Descrição |
-| ------ | -------- | ---------- |
-| POST | `/transactions` | Registra uma transação (`description`, `amount` em centavos, `category`) |
-| GET | `/transactions/{category}` | Lista as transações de uma categoria |
-| GET | `/transactions/{category}/total` | Total gasto em uma categoria (novo) |
-| POST | `/transactions/ai` | Envia um áudio (`multipart/form-data`, campo `file`) e recebe a resposta em MP3 |
+| ------ | -------- | --------- |
+| `POST` | `/ai/voice-command` | Envia um áudio e recebe a resposta em MP3. |
+| `POST` | `/transactions` | Cria uma transação. |
+| `GET` | `/transactions/{category}` | Lista transações da categoria. |
+| `GET` | `/transactions/{category}/total` | Retorna o total gasto na categoria. |
 
-Categorias: `GROCERIES`, `TRANSPORTATION`, `ENTERTAINMENT`, `UTILITIES`, `HEALTHCARE`, `EDUCATION` e `OTHER`.
+Categorias válidas: `FOOD`, `TRANSPORT`, `LEISURE`, `HEALTH`, `EDUCATION`, `HOUSING`, `OTHER`.
 
 ### Como testar o fluxo principal
 
+1. Crie uma transação:
+
 ```bash
-# 1. Registrar uma transação (ex.: R$ 250,00 em mercado)
 curl -X POST http://localhost:8080/transactions \
   -H "Content-Type: application/json" \
-  -d '{"description": "Supermercado", "amount": 25000, "category": "GROCERIES"}'
+  -d '{"category":"FOOD","amount":5000,"description":"Supermercado"}'
+```
 
-# 2. Listar as transações da categoria
-curl http://localhost:8080/transactions/GROCERIES
+2. Consulte o total:
 
-# 3. Consultar o total gasto na categoria
-curl http://localhost:8080/transactions/GROCERIES/total
+```bash
+curl http://localhost:8080/transactions/FOOD/total
+```
 
-# 4. Fluxo por voz: enviar um áudio com um comando e receber a resposta em MP3
-curl -X POST http://localhost:8080/transactions/ai \
-  -F "file=@comando.mp3" --output resposta.mp3
+3. Envie um comando de voz:
+
+```bash
+curl -X POST http://localhost:8080/ai/voice-command \
+  -F "file=@audio.mp3" --output resposta.mp3
 ```
 
 Os testes de integração (sufixo `IT`) são executados com `./gradlew test`.
