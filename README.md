@@ -1,136 +1,119 @@
 # DIO Spring Boot Learning Track
 
-This repository contains a DIO Spring Boot learning track organized as incremental modules.
+Trilha de aprendizado Spring Boot da DIO (Digital Innovation One). Este repositório organiza a trilha de aprendizado Spring Boot em módulos focados, cada um com exemplos executáveis, testes e uma arquitetura consistente inspirada em DDD.
 
-The track starts with architecture foundations and progressively moves through web APIs, data access, security, service integration, and AI-enabled workflows.
+> Observação: alguns módulos ainda estão em evolução. Cada pasta de módulo contém seu próprio README com detalhes, instruções de execução e notas de implementação.
 
-<img width="2752" height="1536" alt="unnamed" src="https://github.com/user-attachments/assets/a7bcbe19-4d0c-4395-8696-8c64be22764f" />
+## Objetivos de aprendizado
 
-## Modules
+- Aprender a modelar domínios usando DDD, incluindo entidades, objetos de valor e regras de negócio.
+- Construir REST APIs com Spring Web, incluindo controllers, DTOs e tratamento de exceções.
+- Aplicar Spring Data (JPA, MongoDB e Redis) para persistência.
+- Proteger aplicações com Spring Security e autenticação baseada em JWT.
+- Integrar serviços externos com Spring Cloud OpenFeign.
+- Trabalhar com Spring AI e LLMs para recursos inteligentes.
 
-- [`00-domain-driven-design`](00-domain-driven-design/README.md)  
-  DDD foundations with a catalog domain and no web layer.
-- [`01-spring-web`](01-spring-web/README.md)  
-  REST API design with Spring Web and API documentation with Spring REST Docs.
-- [`02-spring-data`](02-spring-data/README.md)  
-  Data access in a multi-context application using MySQL, MongoDB, Redis, and PostgreSQL.
-- [`03-spring-security`](03-spring-security/README.md)  
-  Authentication and authorization with Spring Security in a proposal management API.
-- [`04-spring-cloud-openfeign`](04-spring-cloud-openfeign/README.md)  
-  External service integration (KYC/AML) using Spring Cloud OpenFeign and resilience patterns.
-- [`05-spring-ai`](05-spring-ai/README.md)  
-  Final project using Spring AI for speech-to-text, tool calling, and text-to-speech.
+## Módulos
 
-## Recommended Study Order
+| Módulo | Tópico | Descrição |
+| ------ | ----- | --------- |
+| [00-domain-driven-design](00-domain-driven-design/README.md) | DDD | Modelagem de domínio: entidades, objetos de valor, repositórios e casos de uso. |
+| [01-spring-web](01-spring-web/README.md) | Spring Web | REST API com Spring Web, DTOs e tratamento de exceções. |
+| [02-spring-data](02-spring-data/README.md) | Spring Data | Persistência com Spring Data JPA, MongoDB e Redis. |
+| [03-spring-security](03-spring-security/README.md) | Spring Security | Autenticação, autorização e segurança com JWT. |
+| [04-spring-cloud-openfeign](04-spring-cloud-openfeign/README.md) | OpenFeign | Integração declarativa com serviços HTTP externos. |
+| [05-spring-ai](05-spring-ai/README.md) | Spring AI | Integração de LLMs com Spring AI. |
 
-1. [`00-domain-driven-design`](00-domain-driven-design/README.md)
-2. [`01-spring-web`](01-spring-web/README.md)
-3. [`02-spring-data`](02-spring-data/README.md)
-4. [`03-spring-security`](03-spring-security/README.md)
-5. [`04-spring-cloud-openfeign`](04-spring-cloud-openfeign/README.md)
-6. [`05-spring-ai`](05-spring-ai/README.md)
+## Pré-requisitos
 
----
+- JDK 21+
+- Gradle (wrapper incluído em cada módulo)
+- Docker (opcional, usado em alguns módulos para bancos de dados e cache)
 
-## Shared Architecture Guide
+## Executando com Docker Compose
 
-The sections below consolidate architecture topics that are intentionally reused across modules.
+Alguns módulos fornecem um arquivo `compose.yml` para subir serviços de infraestrutura localmente. Por exemplo:
 
-### DDD Layered Architecture
-
-Most modules follow the same conceptual split:
-
-```text
-domain/          -> business model, invariants, contracts
-application/     -> use cases, orchestration, application policies
-infrastructure/  -> adapters (HTTP, persistence, external clients, framework glue)
+```bash
+docker compose up -d
 ```
 
-Why this matters:
+Isso sobe dependências como bancos de dados ou caches de que o módulo precisa. Verifique o README de cada módulo para saber quais serviços são necessários.
 
-- `domain` stays focused on business language and rules, not framework details.
-- `application` coordinates domain behavior for specific user/business actions.
-- `infrastructure` can change (database, web transport, external APIs) without forcing core business rewrites.
+## Arquitetura compartilhada
 
-This separation reduces coupling and supports long-term maintainability.
+Os módulos seguem uma estrutura consistente, inspirada em DDD e arquitetura limpa:
 
-### Java Class vs Java Record in Domain Modeling
+```text
+domain/            # Entities, value objects, repository contracts
+application/       # Use cases and application services
+infrastructure/    # Persistence, HTTP clients, and other integrations
+presentation/      # REST controllers and DTOs
+```
 
-A practical guideline used across the track:
+### Identificadores fortemente tipados
 
-- Use `class` for entities/aggregates that have identity and may evolve behavior over time.
-- Use `record` for immutable value objects and DTO-style transport models.
+Em vez de passar primitivos (`UUID`, `String`) em todos os lugares, os módulos encapsulam identificadores em tipos explícitos.
 
-Design trade-offs:
+Benefícios:
 
-- `class` supports richer lifecycle behavior and controlled mutation.
-- `record` reduces boilerplate and makes immutability explicit.
+- Melhor segurança em tempo de compilação (menos trocas acidentais de ID).
+- Assinaturas mais expressivas (`findById(TaskId id)` comunica a intenção).
+- Caminho mais limpo para evolução das regras e da validação de IDs.
 
-This distinction improves code intent and keeps domain concepts clearer.
+### Padrão Repository
 
-### Strong Typed Identifiers
+O contrato do repositório pertence ao lado de negócio, enquanto as implementações específicas de tecnologia ficam em `infrastructure/`.
 
-Instead of passing raw primitives (`UUID`, `String`) everywhere, modules wrap identifiers in explicit types such as `BookId`, `TaskId`, `ProposalId`, and `TransactionId`.
+Padrão usado neste repositório:
 
-Benefits:
+- Contrato de domínio: `XxxRepository` em `domain/`.
+- Implementação adaptadora: JPA/em memória/etc. em `infrastructure/`.
 
-- Better compile-time safety (fewer accidental ID mix-ups).
-- More expressive signatures (`findById(TaskId id)` communicates intent).
-- Cleaner evolution path for ID rules and validation.
+Impacto arquitetural:
 
-### Repository Pattern
+- A lógica de negócio depende de abstrações, não de frameworks de persistência.
+- Trocar a tecnologia de armazenamento passa a ser uma mudança de adaptador, não uma reescrita do domínio.
+- Testar casos de uso com repositórios falsos/mock fica mais simples.
 
-The repository contract belongs to the business side, while technology-specific implementations stay in infrastructure.
+### Casos de uso e Clean Architecture
 
-Pattern used in this repository:
+Cada caso de uso modela uma capacidade de negócio (por exemplo, criar tarefa, listar propostas, analisar risco da empresa).
 
-- Domain contract: `XxxRepository` in `domain/`.
-- Adapter implementation: JPA/in-memory/etc. in `infrastructure/`.
+Fluxo comum:
 
-Architectural impact:
+1. O controller/listener recebe uma requisição externa.
+2. Ele chama um caso de uso da aplicação.
+3. O caso de uso orquestra objetos de domínio e contratos de repositório/gateway.
+4. Os adaptadores de infraestrutura cuidam da persistência ou das integrações externas.
 
-- Business logic depends on abstractions, not persistence frameworks.
-- Switching storage technology becomes an adapter change, not a domain rewrite.
-- Unit testing use cases becomes simpler with fake/mock repositories.
+Por que isso é importante:
 
-### Use Cases and Clean Architecture
+- Fronteiras claras de responsabilidade única.
+- Maior facilidade de testes e refatoração.
+- Melhor legibilidade dos fluxos de negócio.
 
-Each use case models one business capability (for example, create task, list proposals, analyze company risk).
+### Suporte a Docker Compose em desenvolvimento
 
-Common flow:
+Vários módulos incluem `compose.yml` e suporte do Spring Boot ao Docker Compose.
 
-1. Controller/listener receives an external request.
-2. It calls one application use case.
-3. The use case orchestrates domain objects and repository/gateway contracts.
-4. Infrastructure adapters handle persistence or external integrations.
+Papel típico no desenvolvimento local:
 
-Why this is important:
+- Iniciar os serviços de infraestrutura necessários (banco de dados/cache/dependências de mensageria).
+- Manter a configuração local reproduzível para todos os estudantes.
+- Reduzir o atrito na integração, padronizando as dependências do ambiente.
 
-- Strong single-responsibility boundaries.
-- Easier testability and refactoring.
-- Better readability of business workflows.
-
-### Docker Compose Support in Development
-
-Several modules include `compose.yml` and Spring Boot Docker Compose support.
-
-Typical local development role:
-
-- Start required infra services (database/cache/message dependencies).
-- Keep local setup reproducible for all students.
-- Reduce onboarding friction by standardizing environment dependencies.
-
-Note: exact behavior can vary by module configuration and runtime profile.
+Observação: o comportamento exato pode variar conforme a configuração do módulo e o perfil de execução.
 
 ---
 
-## Quick Start
+## Início rápido
 
-Choose a module and run its local instructions:
+Escolha um módulo e execute suas instruções locais:
 
 ```bash
 cd 01-spring-web
 ./gradlew test
 ```
 
-For module-specific details, always check each module README from the links above.
+Para detalhes específicos de cada módulo, consulte sempre o README de cada módulo nos links acima.
