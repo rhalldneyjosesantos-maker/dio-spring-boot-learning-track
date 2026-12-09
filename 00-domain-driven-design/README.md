@@ -1,49 +1,49 @@
-# DIO Spring Boot - Course 00: DDD Introduction (catalog)
+# DIO Spring Boot - Curso 00: Introdução ao DDD (catalog)
 
-## Introduction
+## Introdução
 
-This module starts the track with Domain-Driven Design (DDD) fundamentals in a small Spring Boot application.
+Este módulo inicia a trilha com os fundamentos de Domain-Driven Design (DDD) em uma pequena aplicação Spring Boot.
 
-The goal is to understand domain/application/infrastructure boundaries before introducing web APIs.
+O objetivo é compreender os limites entre domínio/aplicação/infraestrutura antes de introduzir APIs web.
 
-## Code Context
+## Contexto do código
 
-This project models a simple catalog flow: add a book from an ISBN.
+Este projeto modela um fluxo simples de catálogo: adicionar um livro a partir de um ISBN.
 
-Primary flow:
+Fluxo principal:
 
-1. Create an `Isbn` value object.
-2. Execute `AddBookToCatalogUseCase`.
-3. Fetch external data using `BookSearchGateway`.
-4. Build domain entity `Book`.
-5. Persist through `BookRepository`.
+1. Criar um objeto de valor `Isbn`.
+2. Executar `AddBookToCatalogUseCase`.
+3. Buscar dados externos usando `BookSearchGateway`.
+4. Construir a entidade de domínio `Book`.
+5. Persistir por meio de `BookRepository`.
 
-## Project Structure
+## Estrutura do projeto
 
 - `src/main/java/dio/catalog/domain`
-  - Domain model and contracts.
+  - Modelo de domínio e contratos.
 - `src/main/java/dio/catalog/application`
-  - Use cases and application ports.
+  - Casos de uso e portas de aplicação.
 - `src/main/java/dio/catalog/infrastructure`
-  - Technical adapters (JPA, external client).
+  - Adaptadores técnicos (JPA, cliente externo).
 
-## Module-Specific Topics
+## Tópicos específicos do módulo
 
-### Test-first entry point
+### Ponto de entrada test-first
 
-There is no web layer in this module.
+Não há camada web neste módulo.
 
-Start from:
+Comece por:
 
 - `src/test/java/dio/catalog/application/AddBookToCatalogUseCaseTest.java`
 
-### Integration testing with Testcontainers
+### Testes de integração com Testcontainers
 
-The main test uses a real PostgreSQL container to validate persistence behavior.
+O teste principal usa um contêiner PostgreSQL real para validar o comportamento de persistência.
 
-## Shared Architecture References
+## Referências de arquitetura compartilhada
 
-Common architecture concepts are documented in the root README:
+Os conceitos comuns de arquitetura estão documentados no README raiz:
 
 - [DDD layers](../README.md#ddd-layered-architecture)
 - [Class vs record](../README.md#java-class-vs-java-record-in-domain-modeling)
@@ -52,15 +52,14 @@ Common architecture concepts are documented in the root README:
 - [Use cases and Clean Architecture](../README.md#use-cases-and-clean-architecture)
 - [Docker Compose support](../README.md#docker-compose-support-in-development)
 
-## How to Run
+## Como executar
 
-Run the main scenario test:
+Execute o teste do cenário principal:
 
 ```bash
 ./gradlew test --tests "dio.catalog.application.AddBookToCatalogUseCaseTest"
 ```
 
-## Notes
+## Observações
 
-- Educational project focused on architecture fundamentals.
-- The absence of a web layer is intentional at this stage.
+- Projeto educacional focado nos fundamentos de arquitetura.
