@@ -1,14 +1,14 @@
-# DIO Spring Boot - Course 01: Spring Web (task-manager)
+# DIO Spring Boot - Curso 01: Spring Web (task-manager)
 
-## Introduction
+## Introdução
 
-This module introduces REST API development with Spring Boot while preserving the architecture boundaries established in Course 00.
+Este módulo apresenta o desenvolvimento de REST API com Spring Boot, preservando os limites de arquitetura estabelecidos no Curso 00.
 
-The focus is to connect HTTP endpoints to use cases without moving business rules into controllers.
+O foco é conectar endpoints HTTP a casos de uso sem mover regras de negócio para os controllers.
 
-## Code Context
+## Contexto do código
 
-The project implements a task management API with CRUD operations:
+O projeto implementa uma API de gerenciamento de tarefas com operações CRUD:
 
 - create task
 - list tasks
@@ -16,31 +16,31 @@ The project implements a task management API with CRUD operations:
 - update task
 - delete task
 
-## Project Structure
+## Estrutura do projeto
 
 - `src/main/java/dio/taskmanager/domain`
-  - Domain model and contracts.
+  - Modelo de domínio e contratos.
 - `src/main/java/dio/taskmanager/application`
-  - Use cases and input/output models.
+  - Casos de uso e modelos de entrada/saída.
 - `src/main/java/dio/taskmanager/infrastructure`
-  - HTTP controller, exception mapping, and technical adapters.
+  - Controller HTTP, mapeamento de exceções e adaptadores técnicos.
 
-## Module-Specific Topics
+## Tópicos específicos do módulo
 
-### Spring Web adapter
+### Adaptador Spring Web
 
-- `TaskController` exposes `/tasks` endpoints.
-- Request validation uses `@Valid` and Jakarta Validation.
-- `GlobalExceptionHandler` maps domain/application errors to HTTP responses.
+- `TaskController` expõe os endpoints `/tasks`.
+- A validação das requisições usa `@Valid` e Jakarta Validation.
+- `GlobalExceptionHandler` mapeia erros de domínio/aplicação para respostas HTTP.
 
-### API documentation with Spring REST Docs
+### Documentação da API com Spring REST Docs
 
-- `TaskControllerTest` generates snippets in `build/generated-snippets`.
-- Asciidoctor assembles documentation from tested behavior.
+- `TaskControllerTest` gera snippets em `build/generated-snippets`.
+- O Asciidoctor monta a documentação a partir do comportamento testado.
 
-## Shared Architecture References
+## Referências de arquitetura compartilhada
 
-Common architecture concepts are documented in the root README:
+Os conceitos comuns de arquitetura estão documentados no README raiz:
 
 - [DDD layers](../README.md#ddd-layered-architecture)
 - [Class vs record](../README.md#java-class-vs-java-record-in-domain-modeling)
@@ -49,7 +49,7 @@ Common architecture concepts are documented in the root README:
 - [Use cases and Clean Architecture](../README.md#use-cases-and-clean-architecture)
 - [Docker Compose support](../README.md#docker-compose-support-in-development)
 
-## How to Run
+## Como executar
 
 ```bash
 ./gradlew test
@@ -57,12 +57,12 @@ Common architecture concepts are documented in the root README:
 ./gradlew bootRun
 ```
 
-Useful paths:
+Caminhos úteis:
 
 - `build/generated-snippets`
 - `src/docs/asciidoc/index.adoc`
 
-## Notes
+## Observações
 
-- Educational module focused on web adapters and API boundaries.
-- In-memory persistence keeps the module focused on HTTP and use case flow.
+- Use `./gradlew test` para executar os testes da API.
+- O projeto foi inicialmente criado a partir de um módulo anterior do curso (spring-data) e depois foi ajustado para Spring Web.
