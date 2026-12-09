@@ -1,57 +1,57 @@
-# DIO Spring Boot - Course 02: Spring Data (marketplace)
+# DIO Spring Boot - Curso 02: Spring Data (marketplace)
 
-## Introduction
+## Introdução
 
-This module explores Spring Data in a modular, DDD-oriented application.
+Este módulo explora o Spring Data em uma aplicação modular orientada a DDD.
 
-The goal is to show how different bounded contexts can use different persistence technologies while preserving architectural consistency.
+O objetivo é mostrar como diferentes bounded contexts podem usar diferentes tecnologias de persistência, preservando a consistência arquitetural.
 
-## Code Context
+## Contexto do código
 
-The project simulates a marketplace with three main contexts:
+O projeto simula um marketplace com três contextos principais:
 
-- `registration`: customer registration
-- `catalog`: event catalog and metadata
-- `ticketing`: seat selection and lock control
+- `registration`: cadastro de clientes
+- `catalog`: catálogo de eventos e metadados
+- `ticketing`: seleção de assentos e controle de bloqueio
 
-Data technologies used in the module:
+Tecnologias de dados usadas no módulo:
 
 - MySQL
 - MongoDB
 - PostgreSQL
 - Redis
 
-## Project Structure
+## Estrutura do projeto
 
-Common context structure:
+Estrutura comum de contexto:
 
 ```text
 <context>/
-  domain/          -> entities, value objects, contracts
-  application/     -> use cases and orchestration
-  infrastructure/  -> adapters (REST, JPA, Mongo, Redis, listeners)
+domain/          -> entities, value objects, contracts
+application/     -> use cases and orchestration
+infrastructure/  -> adapters (REST, JPA, Mongo, Redis, listeners)
 ```
 
-## Module-Specific Topics
+## Tópicos específicos do módulo
 
-### Multi-database strategy
+### Estratégia multi-banco de dados
 
-- Relational and document stores are used based on context needs.
-- Redis is used for cache and short-lived lock scenarios.
+- Bancos relacionais e de documentos são usados conforme as necessidades de cada contexto.
+- O Redis é usado para cache e cenários de bloqueio de curta duração.
 
-### Caching and seat locking
+### Cache e bloqueio de assentos
 
-- Read-oriented flows can use cache annotations.
-- Seat lock keys combine `eventId` and `seatId` with TTL to reduce concurrency collisions.
+- Fluxos orientados à leitura podem usar anotações de cache.
+- As chaves de bloqueio de assento combinam `eventId` e `seatId` com TTL para reduzir colisões de concorrência.
 
-### Event-driven integration
+### Integração orientada a eventos
 
-- The module demonstrates event publication/consumption between contexts.
-- Different listener styles appear in repository, JPA, and Mongo integration points.
+- O módulo demonstra a publicação/consumo de eventos entre contextos.
+- Diferentes estilos de listener aparecem em pontos de integração com repositório, JPA e Mongo.
 
-## Shared Architecture References
+## Referências de arquitetura compartilhada
 
-Common architecture concepts are documented in the root README:
+Os conceitos comuns de arquitetura estão documentados no README raiz:
 
 - [DDD layers](../README.md#ddd-layered-architecture)
 - [Class vs record](../README.md#java-class-vs-java-record-in-domain-modeling)
@@ -60,14 +60,14 @@ Common architecture concepts are documented in the root README:
 - [Use cases and Clean Architecture](../README.md#use-cases-and-clean-architecture)
 - [Docker Compose support](../README.md#docker-compose-support-in-development)
 
-## How to Run
+## Como executar
 
 ```bash
 ./gradlew bootRun
 ./gradlew test
 ```
 
-## Notes
+## Observações
 
-- Educational module focused on persistence trade-offs and modular data architecture.
-- Infrastructure services are defined in `compose.yml` for local development support.
+- Módulo educacional focado em trade-offs de persistência e arquitetura modular de dados.
+- Os serviços de infraestrutura são definidos em `compose.yml` para suporte ao desenvolvimento local.
