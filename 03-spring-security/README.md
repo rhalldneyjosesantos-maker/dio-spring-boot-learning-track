@@ -1,56 +1,56 @@
-# DIO Spring Boot - Course 03: Spring Security (proposal-management)
+# DIO Spring Boot - Curso 03: Spring Security (proposal-management)
 
-## Introduction
+## Introdução
 
-This module introduces authentication and authorization in Spring Boot applications using Spring Security.
+Este módulo apresenta autenticação e autorização em aplicações Spring Boot usando Spring Security.
 
-The implementation keeps a DDD-oriented structure so security concerns integrate without collapsing architectural boundaries.
+A implementação mantém uma estrutura orientada a DDD, para que as preocupações de segurança se integrem sem colapsar as fronteiras do domínio.
 
-## Code Context
+## Contexto do código
 
-The project provides a proposal management API with two main modules:
+O projeto oferece uma API de gerenciamento de propostas com dois módulos principais:
 
-- `auth`: identity, authentication flow, and authorization setup
-- `proposal`: proposal lifecycle and access-scoped listing
+- `auth`: identidade, fluxo de autenticação e configuração de autorização
+- `proposal`: ciclo de vida da proposta e listagem com escopo de acesso
 
-Typical flow:
+Fluxo típico:
 
-1. User logs in through a REST endpoint.
-2. Session context is established.
-3. Proposal actions are authorized based on role and scope.
+1. O usuário faz login por meio de um endpoint REST.
+2. O contexto da sessão é estabelecido.
+3. As ações sobre propostas são autorizadas com base em papel e escopo.
 
-## Project Structure
+## Estrutura do projeto
 
 - `src/main/java/dio/proposalmanagement/auth`
-  - Security configuration and user integration.
+  - Configuração de segurança e integração de usuários.
 - `src/main/java/dio/proposalmanagement/proposal/domain`
-  - Proposal model and domain contracts.
+  - Modelo de proposta e contratos de domínio.
 - `src/main/java/dio/proposalmanagement/proposal/application`
-  - Use cases and listing strategies.
+  - Casos de uso e estratégias de listagem.
 - `src/main/java/dio/proposalmanagement/proposal/infrastructure`
-  - HTTP and JPA adapters.
+  - Adaptadores HTTP e JPA.
 
-## Module-Specific Topics
+## Tópicos específicos do módulo
 
-### REST authentication
+### Autenticação REST
 
-- Login endpoint: `POST /api/auth/login`.
-- `RestUsernamePasswordAuthenticationFilter` reads JSON credentials.
-- `SecurityConfig` centralizes endpoint protection rules.
+- Endpoint de login: `POST /api/auth/login`.
+- `RestUsernamePasswordAuthenticationFilter` lê as credenciais em JSON.
+- `SecurityConfig` centraliza as regras de proteção dos endpoints.
 
-### Stateful session model
+### Modelo de sessão com estado
 
-- The module uses HTTP session-based authentication.
-- This highlights default Spring Security behavior before token-based variants.
+- O módulo usa autenticação baseada em sessão HTTP.
+- Isso destaca o comportamento padrão do Spring Security antes das variantes baseadas em token.
 
-### Context boundary signal
+### Sinal de fronteira de contexto
 
-- `proposal` uses `Owner` as a domain concept instead of directly exposing `User` semantics.
-- This supports clearer bounded-context evolution.
+- `proposal` usa `Owner` como conceito de domínio, em vez de expor diretamente a semântica de `User`.
+- Isso favorece uma evolução mais clara dos bounded contexts.
 
-## Shared Architecture References
+## Referências de arquitetura compartilhada
 
-Common architecture concepts are documented in the root README:
+Os conceitos comuns de arquitetura estão documentados no README raiz:
 
 - [DDD layers](../README.md#ddd-layered-architecture)
 - [Class vs record](../README.md#java-class-vs-java-record-in-domain-modeling)
@@ -59,14 +59,14 @@ Common architecture concepts are documented in the root README:
 - [Use cases and Clean Architecture](../README.md#use-cases-and-clean-architecture)
 - [Docker Compose support](../README.md#docker-compose-support-in-development)
 
-## How to Run
+## Como executar
 
 ```bash
 ./gradlew bootRun
 ./gradlew test
 ```
 
-Example login request:
+Exemplo de requisição de login:
 
 ```bash
 curl -i -c cookies.txt \
@@ -75,7 +75,7 @@ curl -i -c cookies.txt \
   http://localhost:8080/api/auth/login
 ```
 
-## Notes
+## Observações
 
-- Educational module focused on applying security in layered architecture.
-- Session-based auth can later evolve to stateless token strategies.
+- Módulo educacional focado em aplicar segurança em arquitetura em camadas.
+- A autenticação baseada em sessão pode evoluir depois para estratégias de token sem estado.
