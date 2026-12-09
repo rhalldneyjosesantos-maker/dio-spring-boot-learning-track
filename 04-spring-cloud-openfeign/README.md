@@ -1,52 +1,52 @@
-# DIO Spring Boot - Course 04: Spring Cloud OpenFeign (compliance)
+# DIO Spring Boot - Curso 04: Spring Cloud OpenFeign (compliance)
 
-## Introduction
+## Introdução
 
-This module focuses on external service integration using Spring Cloud OpenFeign.
+Este módulo foca na integração com serviços externos usando Spring Cloud OpenFeign.
 
-The business scenario is a compliance onboarding workflow with KYC and AML checks.
+O cenário de negócio é um fluxo de onboarding de compliance com verificações de KYC e AML.
 
-## Code Context
+## Contexto do código
 
-The project analyzes company risk by combining internal rules with external screening services.
+O projeto analisa o risco de empresas combinando regras internas com serviços externos de triagem.
 
-Primary flow:
+Fluxo principal:
 
-1. Receive company registration data.
-2. Call external KYC and AML endpoints through Feign clients.
-3. Map external responses into domain structures.
-4. Evaluate risk using compliance policies.
-5. Persist the risk assessment.
+1. Receber os dados de cadastro da empresa.
+2. Chamar os endpoints externos de KYC e AML por meio de clientes Feign.
+3. Mapear as respostas externas para estruturas de domínio.
+4. Avaliar o risco usando políticas de compliance.
+5. Persistir a avaliação de risco.
 
-## Project Structure
+## Estrutura do projeto
 
 - `src/main/java/dio/compliance/domain`
-  - Core model, policies, and repository contracts.
+  - Modelo central, políticas e contratos de repositório.
 - `src/main/java/dio/compliance/application`
-  - Main orchestration use case (`AnalyzeCompanyRiskUseCase`).
+  - Caso de uso principal de orquestração (`AnalyzeCompanyRiskUseCase`).
 - `src/main/java/dio/compliance/infrastructure`
-  - Feign clients, DTOs, and persistence adapters.
+  - Clientes Feign, DTOs e adaptadores de persistência.
 
-## Module-Specific Topics
+## Tópicos específicos do módulo
 
-### OpenFeign clients
+### Clientes OpenFeign
 
-- Declarative HTTP interfaces reduce integration boilerplate.
-- Each client encapsulates one external contract.
+- Interfaces HTTP declarativas reduzem o boilerplate de integração.
+- Cada cliente encapsula um contrato externo.
 
-### Boundary translation
+### Tradução de fronteira
 
-- Integration DTOs are converted into domain-oriented structures.
-- Domain logic does not depend on external API formats.
+- Os DTOs de integração são convertidos em estruturas orientadas ao domínio.
+- A lógica de domínio não depende dos formatos das APIs externas.
 
-### Resilience strategy
+### Estratégia de resiliência
 
-- Feign fallback behavior supports graceful degradation on remote failures.
-- The use case remains predictable under partial integration outages.
+- O comportamento de fallback do Feign oferece degradação graciosa em falhas remotas.
+- O caso de uso permanece previsível em interrupções parciais de integração.
 
-## Shared Architecture References
+## Referências de arquitetura compartilhada
 
-Common architecture concepts are documented in the root README:
+Os conceitos comuns de arquitetura estão documentados no README raiz:
 
 - [DDD layers](../README.md#ddd-layered-architecture)
 - [Class vs record](../README.md#java-class-vs-java-record-in-domain-modeling)
@@ -55,41 +55,39 @@ Common architecture concepts are documented in the root README:
 - [Use cases and Clean Architecture](../README.md#use-cases-and-clean-architecture)
 - [Docker Compose support](../README.md#docker-compose-support-in-development)
 
-## Mockoon Setup (Local API Simulation)
+## Configuração do Mockoon (simulação de API local)
 
-This module can simulate external KYC and AML services locally using Mockoon.
+Este módulo pode simular os serviços externos de KYC e AML localmente usando o Mockoon.
 
-### What Mockoon is used for here
+### Para que o Mockoon é usado aqui
 
-- Simulate external compliance endpoints without calling real providers.
-- Keep local development and demos reproducible.
-- Test Feign integration behavior with controlled responses.
+- Simular endpoints externos de compliance sem chamar provedores reais.
+- Manter o desenvolvimento local e as demonstrações reproduzíveis.
+- Testar o comportamento da integração Feign com respostas controladas.
 
-### How to install Mockoon
+### Como instalar o Mockoon
 
-- Go to the official website: https://mockoon.com/
-- Download the Desktop app for your OS and install it.
-- If you prefer CLI usage, use the installation instructions from the official Mockoon docs.
+- Acesse o site oficial: https://mockoon.com/
+- Baixe o aplicativo Desktop para o seu sistema operacional e instale-o.
+- Se preferir usar a CLI, siga as instruções de instalação da documentação oficial do Mockoon.
 
-### How to use it in this project
+### Como usar neste projeto
 
-1. Open Mockoon.
-2. Import the environment files from:
+1. Abra o Mockoon.
+2. Importe os arquivos de ambiente em:
    - `src/main/resources/mockoon_kyc.json`
    - `src/main/resources/mockoon_aml.json`
-3. Start both mock environments.
-4. Run the Spring Boot application and call the compliance flow.
+3. Inicie os dois ambientes mock.
+4. Execute a aplicação Spring Boot e chame o fluxo de compliance.
 
-## How to Run
+## Como executar
 
 ```bash
-./gradlew test
 ./gradlew bootRun
+./gradlew test
 ```
 
-For local API simulation, check Mockoon files in `src/main/resources`.
+## Observações
 
-## Notes
-
-- Educational module focused on integration boundaries and reliability.
-- KYC/AML is used as a realistic domain for external screening workflows.
+- Use o Mockoon para simular as integrações externas enquanto executa os testes localmente.
+- O projeto é um exercício educacional de design de integração e não deve ser usado para fins de produção sem a devida validação de segurança.
